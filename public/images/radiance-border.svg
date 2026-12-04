@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="0 0 72 72" shape-rendering="crispEdges">
+  <!-- Pixel rope edge and yellow corner caps inspired by the supplied EGA frames. -->
+  <defs>
+    <g id="rope">
+      <path fill="none" stroke="#aa0000" stroke-width="4" d="M24 10l4-6h8l4 6h8l4-6h8l4 6h8"/>
+      <path fill="none" stroke="#ff5555" stroke-width="2" d="M24 8l4-6h8l4 6h8l4-6h8l4 6h8M24 8l4 6h8l4-6h8l4 6h8l4-6h8"/>
+    </g>
+    <g id="cap">
+      <path fill="#ffff55" d="M0 0h24v24H0z"/>
+      <path fill="#ffffff" d="M2 2h20v2H2zM2 4h2v18H2z"/>
+      <path fill="#aa5500" d="M20 4h2v18H4v-2h16z"/>
+      <path fill="#555555" d="M6 6h12v12H6z"/>
+      <path fill="#ffff55" d="M8 8h8v8h-2v-6h-4v6H8z"/>
+    </g>
+  </defs>
+  <use href="#rope"/>
+  <use href="#rope" transform="translate(72 0) rotate(90)"/>
+  <use href="#rope" transform="translate(72 72) rotate(180)"/>
+  <use href="#rope" transform="translate(0 72) rotate(270)"/>
+  <use href="#cap"/>
+  <use href="#cap" transform="translate(48 0)"/>
+  <use href="#cap" transform="translate(48 48)"/>
+  <use href="#cap" transform="translate(0 48)"/>
+</svg>

@@ -1,5 +1,13 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Orbitron:wght@400;600;700&family=Press+Start+2P&display=swap');
 
+@font-face {
+  font-family: "Radiance Bitmap";
+  src: url('/fonts/vt323.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
 :root {
   color-scheme: dark;
   --bg: #081008;
@@ -152,6 +160,104 @@ body[data-theme="futuristic"] {
   --font-main: "Orbitron", "Segoe UI", sans-serif;
   --font-size-base: 15px;
   --font-letter-spacing: 0.04em;
+}
+
+/* Reference Gold Box charcoal surfaces, EGA text, and red rope frames. */
+body[data-theme="pool-of-radiance"] {
+  --bg: #000000;
+  --bg-2: #555555;
+  --panel: #555555;
+  --panel-2: #555555;
+  --panel-3: #555555;
+  --text: #55ff55;
+  --muted: #55ffff;
+  --dim: #aaaaaa;
+  --accent: #55ff55;
+  --accent-2: #55ffff;
+  --border: #ff5555;
+  --border-strong: #ffff55;
+  --danger: #ffff55;
+  --body-top-glow: transparent;
+  --body-base: #000000;
+  --text-glow: transparent;
+  --scanline: transparent;
+  --vignette: transparent;
+  --message-user-bg: #555555;
+  --message-assistant-bg: #000000;
+  --message-system-bg: #555555;
+  --message-system-text: #ffff55;
+  --message-system-border: #ffff55;
+  --textarea-bg: #000000;
+  --button-bg: #000000;
+  --button-hover-bg: #555555;
+  --button-secondary-bg: #000000;
+  --copy-button-bg: #000000;
+  --messages-bg: #555555;
+  --scrollbar-track: #000000;
+  --scrollbar-thumb: #ff5555;
+  --scrollbar-thumb-hover: #ffff55;
+  --font-main: "Radiance Bitmap", "Courier New", monospace;
+  --font-size-base: 22px;
+  --font-letter-spacing: 0.02em;
+}
+
+body[data-theme="pool-of-radiance"] .topbar,
+body[data-theme="pool-of-radiance"] .composer,
+body[data-theme="pool-of-radiance"] .status-bar,
+body[data-theme="pool-of-radiance"] .messages {
+  border: 12px solid #ff5555;
+  border-image: url('/images/radiance-border.svg') 24 / 12px / 0 repeat;
+  box-shadow: none;
+}
+
+body[data-theme="pool-of-radiance"] .topbar::before,
+body[data-theme="pool-of-radiance"] .status-bar::before,
+body[data-theme="pool-of-radiance"] .composer::before {
+  border: none;
+}
+
+body[data-theme="pool-of-radiance"] .topbar h1 {
+  color: var(--accent-2);
+  font-size: 1.75rem;
+  text-shadow: 2px 2px 0 #000;
+}
+
+body[data-theme="pool-of-radiance"] .message,
+body[data-theme="pool-of-radiance"] textarea,
+body[data-theme="pool-of-radiance"] button {
+  font-family: var(--font-main);
+}
+
+body[data-theme="pool-of-radiance"] .message {
+  font-size: 22px;
+  box-shadow: none;
+}
+
+body[data-theme="pool-of-radiance"] .message.user {
+  color: #55ffff;
+}
+
+body[data-theme="pool-of-radiance"] .message .role,
+body[data-theme="pool-of-radiance"] .message a {
+  color: #55ffff;
+}
+
+body[data-theme="pool-of-radiance"] button {
+  color: #ffff55;
+}
+
+body[data-theme="pool-of-radiance"] .message pre {
+  background: #000000;
+}
+
+body[data-theme="pool-of-radiance"] textarea {
+  font-size: 22px;
+}
+
+body[data-theme="pool-of-radiance"] .message pre,
+body[data-theme="pool-of-radiance"] .message code {
+  font-family: var(--font-main);
+  font-size: 20px;
 }
 
 * { box-sizing: border-box; }

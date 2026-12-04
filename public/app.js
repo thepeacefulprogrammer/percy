@@ -26,12 +26,13 @@ let imageLightboxImgEl = null;
 let imageLightboxCloseEl = null;
 
 const THEME_STORAGE_KEY = 'percy-web-chat-theme';
-const THEMES = ['percy', 'c64', 'modern', 'futuristic'];
+const THEMES = ['percy', 'c64', 'modern', 'futuristic', 'pool-of-radiance'];
 const THEME_LABELS = {
   percy: 'Monochrome',
   c64: 'C64',
   modern: 'Modern',
   futuristic: 'Futuristic',
+  'pool-of-radiance': 'Pool of Radiance',
 };
 
 let state = {

@@ -1,10 +1,12 @@
-const CACHE_NAME = 'percy-web-chat-v13';
+const CACHE_NAME = 'percy-web-chat-v16';
 const APP_SHELL = [
   '/',
-  '/app.js?v=15',
+  '/app.js?v=16',
   '/js/message-format.js?v=5',
   '/js/attachment-utils.js?v=2',
-  '/style.css?v=5',
+  '/style.css?v=8',
+  '/fonts/vt323.ttf',
+  '/images/radiance-border.svg',
   '/manifest.webmanifest?v=3',
   '/icon-192.png',
   '/icon-512.png',
