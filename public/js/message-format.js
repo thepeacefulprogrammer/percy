@@ -65,7 +65,34 @@ export function renderMarkdown(text) {
     return stashBlock(`<pre><code${languageAttr}>${code}</code></pre>`);
   });
 
-  const rendered = withCodeBlocks
+  // Parse tables after shielding fenced code, including tables next to prose.
+  const splitRow = (line) => line.trim().replace(/^\|/, '').replace(/(?<!\\)\|$/, '')
+    .split(/(?<!\\)\|/).map((cell) => cell.trim().replace(/\\\|/g, '|'));
+  const tableLines = withCodeBlocks.split('\n');
+  const blocks = [];
+  for (let i = 0; i < tableLines.length; i += 1) {
+    const headers = splitRow(tableLines[i]);
+    const separators = splitRow(tableLines[i + 1] || '');
+    if (!tableLines[i].includes('|') || headers.length !== separators.length
+        || !separators.every((cell) => /^:?-{3,}:?$/.test(cell))) {
+      blocks.push(tableLines[i]);
+      continue;
+    }
+    const alignments = separators.map((cell) => cell.startsWith(':') && cell.endsWith(':')
+      ? 'center' : cell.endsWith(':') ? 'right' : 'left');
+    const renderRow = (cells, tag) => `<tr>${headers.map((_, column) =>
+      `<${tag} style="text-align:${alignments[column]}"${tag === 'th' ? ' scope="col"' : ''}>${renderInlineMarkdown(cells[column] || '')}</${tag}>`
+    ).join('')}</tr>`;
+    const rows = [];
+    i += 1;
+    while (i + 1 < tableLines.length && tableLines[i + 1].trim()
+        && tableLines[i + 1].includes('|')) {
+      rows.push(renderRow(splitRow(tableLines[++i]), 'td'));
+    }
+    blocks.push('', stashBlock(`<div class="markdown-table-wrapper" tabindex="0" role="region" aria-label="Table"><table><thead>${renderRow(headers, 'th')}</thead><tbody>${rows.join('')}</tbody></table></div>`), '');
+  }
+
+  const rendered = blocks.join('\n')
     .split(/\n{2,}/)
     .map((block) => block.trim())
     .filter(Boolean)

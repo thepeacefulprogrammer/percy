@@ -307,11 +307,12 @@ body::after {
 }
 
 .app-shell {
-  min-height: 100%;
+  height: 100vh;
+  height: 100dvh;
   max-width: 980px;
   margin: 0 auto;
   display: grid;
-  grid-template-rows: auto 1fr auto auto;
+  grid-template-rows: minmax(0, 1fr) auto auto;
   gap: 12px;
   padding: 16px;
 }
@@ -424,8 +425,7 @@ body::after {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  min-height: 48vh;
-  max-height: 60vh;
+  min-height: 0;
   overflow-y: auto;
   padding: 10px;
   background: var(--messages-bg);
@@ -548,6 +548,31 @@ body::after {
   border: 2px solid var(--border);
   background: rgba(0, 0, 0, 0.25);
   object-fit: contain;
+}
+
+.message .body .markdown-table-wrapper {
+  max-width: 100%;
+  overflow-x: auto;
+  margin-bottom: 0.9em;
+}
+
+.message .body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95em;
+}
+
+.message .body th,
+.message .body td {
+  border: 1px solid var(--border);
+  padding: 8px 10px;
+  vertical-align: top;
+  min-width: 100px;
+}
+
+.message .body th {
+  background: var(--panel-2);
+  color: var(--accent-2);
 }
 
 .message .body strong {
@@ -950,7 +975,6 @@ button:disabled {
   .mode-badge { width: 100%; }
   .model-select { min-width: 0; width: 100%; max-width: none; }
   .local-prompt-toolbar { grid-template-columns: 1fr; }
-  .messages { max-height: none; min-height: 50vh; }
   .message.user, .message.assistant { margin-left: 0; margin-right: 0; }
   .composer-actions {
     flex-direction: row;
