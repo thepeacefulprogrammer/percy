@@ -441,6 +441,50 @@ body::after {
   line-height: 1.45;
 }
 
+.radiance-message-avatar,
+.radiance-welcome {
+  display: none;
+}
+
+body[data-theme="pool-of-radiance"] .radiance-message-avatar {
+  display: block;
+  width: 48px;
+  height: 64px;
+  object-fit: cover;
+  margin-top: 14px;
+  border: 2px solid #aaaaaa;
+  box-shadow: 2px 2px 0 #000;
+  image-rendering: pixelated;
+}
+
+body[data-theme="pool-of-radiance"] .message.user .radiance-message-avatar {
+  margin-left: auto;
+}
+
+body[data-theme="pool-of-radiance"] .radiance-welcome {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 12px;
+  min-height: 280px;
+  color: #55ffff;
+  text-align: center;
+}
+
+.radiance-welcome img {
+  width: 192px;
+  max-width: 65%;
+  height: auto;
+  border: 4px double #aaaaaa;
+  box-shadow: 4px 4px 0 #000;
+  image-rendering: pixelated;
+}
+
+.radiance-welcome p {
+  margin: 16px 0 0;
+}
+
 .message.user {
   background: var(--message-user-bg);
   border-color: var(--border-strong);

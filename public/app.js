@@ -475,6 +475,17 @@ function addMessage(role, payload = {}) {
   });
   wrapper.appendChild(copyBtnEl);
 
+  if (role === 'assistant' || role === 'user') {
+    messagesEl.querySelector('.radiance-welcome')?.remove();
+    const avatarEl = document.createElement('img');
+    avatarEl.className = 'radiance-message-avatar';
+    avatarEl.src = role === 'assistant' ? '/images/percy-oracle.png' : '/images/ren-warrior.png';
+    avatarEl.alt = role === 'assistant' ? 'Percy, wizard and oracle' : 'Ren o’the Blade, warrior';
+    avatarEl.width = 48;
+    avatarEl.height = 64;
+    wrapper.appendChild(avatarEl);
+  }
+
   messagesEl.appendChild(wrapper);
   scrollToBottom();
   return wrapper;
@@ -548,8 +559,23 @@ function resetLiveAssistant() {
   liveAssistantText = '';
 }
 
+function showRadianceWelcome() {
+  const welcomeEl = document.createElement('div');
+  welcomeEl.className = 'radiance-welcome';
+  const portraitEl = document.createElement('img');
+  portraitEl.src = '/images/percy-oracle.png';
+  portraitEl.alt = 'Percy, your wizard and oracle';
+  portraitEl.width = 192;
+  portraitEl.height = 256;
+  const captionEl = document.createElement('p');
+  captionEl.textContent = 'Percy · Your oracle awaits';
+  welcomeEl.append(portraitEl, captionEl);
+  messagesEl.appendChild(welcomeEl);
+}
+
 function resetConversationView() {
   messagesEl.innerHTML = '';
+  showRadianceWelcome();
   resetLiveAssistant();
 }
 
@@ -951,6 +977,7 @@ composerNewSessionBtnEl.addEventListener('click', async () => {
 themeToggleBtnEl.addEventListener('click', toggleTheme);
 
 initializeImageLightbox();
+showRadianceWelcome();
 applyTheme(getStoredTheme(), { persist: false });
 
 function ensureEventConnection() {
