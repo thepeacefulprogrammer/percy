@@ -4,7 +4,7 @@ import {
   parseFileBlocks,
   renderMarkdown,
   serializeFileAttachments,
-} from './js/message-format.js?v=6';
+} from './js/message-format.js?v=7';
 import {
   fileToAttachment,
   shouldShowDoclingStatus,

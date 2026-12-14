@@ -26,13 +26,25 @@ function sanitizeImageUrl(url) {
   return '';
 }
 
+function renderMath(tex, displayMode) {
+  if (!globalThis.katex) return `<code>${escapeHtml(tex)}</code>`;
+  return globalThis.katex.renderToString(tex, {
+    displayMode, throwOnError: false, trust: false, strict: 'ignore',
+    maxExpand: 1000, maxSize: 20, output: 'htmlAndMathml',
+  });
+}
+
 function renderInlineMarkdown(text) {
   const tokens = [];
   const stash = (html) => `\u0000${tokens.push(html) - 1}\u0000`;
 
-  let html = escapeHtml(text || '');
-
-  html = html.replace(/`([^`\n]+)`/g, (_, code) => stash(`<code>${code}</code>`));
+  // Shield code and TeX before HTML escaping or Markdown emphasis parsing.
+  let html = String(text || '').replace(/`([^`\n]+)`/g, (_, code) => stash(`<code>${escapeHtml(code)}</code>`));
+  html = html.replace(/\\\(([\s\S]*?)\\\)/g, (_, tex) => stash(renderMath(tex, false)));
+  // Require non-whitespace boundaries to avoid interpreting ordinary prices as math.
+  html = html.replace(/(^|[^\\$])\$(?!\s)([^$\n]*?\S)\$(?!\d)/g,
+    (_, prefix, tex) => prefix + stash(renderMath(tex, false)));
+  html = escapeHtml(html);
   html = html.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (_, alt, url) => {
     const src = sanitizeImageUrl(url);
     if (!src) return alt || '';
@@ -68,7 +80,9 @@ export function renderMarkdown(text) {
   // Parse tables after shielding fenced code, including tables next to prose.
   const splitRow = (line) => line.trim().replace(/^\|/, '').replace(/(?<!\\)\|$/, '')
     .split(/(?<!\\)\|/).map((cell) => cell.trim().replace(/\\\|/g, '|'));
-  const tableLines = withCodeBlocks.split('\n');
+  const withMathBlocks = withCodeBlocks.replace(/(`[^`\n]*`)|\\\[([\s\S]*?)\\\]|\$\$([\s\S]*?)\$\$/g,
+    (match, code, bracketMath, dollarMath) => code || `\n\n${stashBlock(renderMath(bracketMath ?? dollarMath, true))}\n\n`);
+  const tableLines = withMathBlocks.split('\n');
   const blocks = [];
   for (let i = 0; i < tableLines.length; i += 1) {
     const headers = splitRow(tableLines[i]);

@@ -1,10 +1,19 @@
-const CACHE_NAME = 'percy-web-chat-v17';
+const CACHE_NAME = 'percy-web-chat-v28';
 const APP_SHELL = [
   '/',
-  '/app.js?v=18',
-  '/js/message-format.js?v=6',
+  '/app.js?v=26',
+  '/js/message-format.js?v=7',
   '/js/attachment-utils.js?v=2',
-  '/style.css?v=12',
+  '/style.css?v=21',
+  '/vendor/katex/katex.min.js',
+  '/vendor/katex/katex.min.css',
+  '/vendor/katex/fonts/KaTeX_Main-Regular.woff2',
+  '/vendor/katex/fonts/KaTeX_Main-Italic.woff2',
+  '/vendor/katex/fonts/KaTeX_Math-Italic.woff2',
+  '/vendor/katex/fonts/KaTeX_Size1-Regular.woff2',
+  '/vendor/katex/fonts/KaTeX_Size2-Regular.woff2',
+  '/vendor/katex/fonts/KaTeX_Size3-Regular.woff2',
+  '/vendor/katex/fonts/KaTeX_Size4-Regular.woff2',
   '/fonts/vt323.ttf',
   '/images/radiance-border.svg',
   '/images/percy-oracle.png',

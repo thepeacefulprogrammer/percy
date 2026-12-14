@@ -594,6 +594,13 @@ body[data-theme="pool-of-radiance"] .radiance-welcome {
   object-fit: contain;
 }
 
+.message .body .katex-display {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25em 0;
+}
+
 .message .body .markdown-table-wrapper {
   max-width: 100%;
   overflow-x: auto;
